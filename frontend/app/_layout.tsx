@@ -1,3 +1,4 @@
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import React, { useEffect, useRef } from 'react';
 import { analytics, HeyCatchProvider } from '@heycatch/sdk';
 import { Tabs } from 'expo-router';
@@ -32,6 +33,7 @@ analytics.init({
  * border in oxidized green).
  */
 const TAB_ICONS: Record<string, ImageSourcePropType> = {
+puzzle: require('../assets/icons/puzzle_tab.png'),
   index: require('../assets/icons/home_tab.png'),
   collection: require('../assets/icons/kollection_tab.png'),
   shop: require('../assets/icons/shop_tab.png'),
@@ -263,6 +265,19 @@ function TabsNavigator() {
       <Tabs.Screen name="mosh" options={{ title: 'Mosh Pit', href: null }} />
       <Tabs.Screen name="privacy" options={{ title: 'Privacy Policy', href: null }} />
       <Tabs.Screen name="payment-success" options={{ title: 'Payment Success', href: null }} />
+          <Tabs.Screen
+        name="igore-puzzle"
+        options={{
+          title: 'Puzzle',
+          tabBarIcon: ({ focused }) => (
+            <MetalTab
+              iconSource={TAB_ICONS.puzzle}
+              focused={focused}
+              label="PUZZLE"
+            />
+          ),
+        }}
+      />
     </Tabs>
   );
 }
@@ -336,6 +351,7 @@ export default function TabLayout() {
   //   runs ONCE per build, not every launch.
 
   return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
     <ErrorBoundary>
       <HeyCatchProvider>
         <AppProvider>
@@ -344,6 +360,7 @@ export default function TabLayout() {
         </AppProvider>
       </HeyCatchProvider>
     </ErrorBoundary>
+    </GestureHandlerRootView>
   );
 }
 
